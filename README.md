@@ -2,9 +2,15 @@
 
 Higher or Lower is a single-player browser card game designed for the team offsite projector. Guess whether the next card will rank higher or lower than the face-up card and see how long you can keep your streak going.
 
-The game is specified in [PRD.md](PRD.md). The application files are planned.
+The game is specified in [PRD.md](PRD.md).
 
-## Run the game after implementation
+## Play on GitHub Pages
+
+Once the site is published, open [Higher or Lower on GitHub Pages](https://vince015.github.io/higher-lower/). The game shuffles a deck and deals the first card automatically.
+
+If the link returns a 404, open the repository’s **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/(root)`, and click **Save**. When the deployment finishes, click **Visit site** in the Pages settings. [GitHub Pages setup guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+## Run locally
 
 Open `index.html` in Chrome or serve the project directory with a static web server. The game will shuffle a deck and deal the first card automatically.
 
@@ -24,7 +30,7 @@ The Higher, Lower, and tie percentages come from the cards still in the deck. Fo
 
 Your best streak is saved in the current browser. Select **Reset best** to clear it. If a card request or image load fails, select **Retry** to resume the round with your streak intact.
 
-## Planned application files
+## Application files
 
 | File | Purpose |
 | --- | --- |
