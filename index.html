@@ -1,0 +1,200 @@
+<!doctype html>
+<html
+  lang="en"
+>
+<head>
+  <meta
+    charset="utf-8"
+  >
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+  <title>Higher or Lower</title>
+  <link
+    rel="preconnect"
+    href="https://deckofcardsapi.com"
+  >
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"
+  >
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+  <script
+    src="app.js"
+    defer
+  ></script>
+</head>
+<body>
+  <main
+    class="game"
+  >
+    <header
+      class="game-header"
+    >
+      <div>
+        <h1>Higher <em>or</em> Lower</h1>
+        <p>Aces high <span
+          aria-hidden="true"
+        >·</span> Ties keep your streak</p>
+      </div>
+      <div
+        class="scores"
+      >
+        <div
+          class="tag score"
+        >
+          <span>Streak</span>
+          <strong
+            id="streak"
+          >0</strong>
+        </div>
+        <div
+          class="tag score"
+        >
+          <span>Best streak</span>
+          <strong
+            id="best-streak"
+          >0</strong>
+          <button
+            class="reset-best"
+            id="reset-best"
+            type="button"
+          >Reset best</button>
+        </div>
+      </div>
+    </header>
+
+    <section
+      class="game-board"
+      aria-label="Cards and guesses"
+    >
+      <div
+        class="cards"
+      >
+        <figure>
+          <figcaption>Current card</figcaption>
+          <div
+            class="card-slot current-slot"
+          >
+            <img
+              id="current-card"
+              width="226"
+              height="314"
+              alt=""
+              hidden
+            >
+          </div>
+        </figure>
+        <figure>
+          <figcaption>Next card</figcaption>
+          <div
+            class="card-slot next-slot"
+          >
+            <div
+              class="card-back"
+              id="card-back"
+              role="img"
+              aria-label="Face down"
+            >
+              <span
+                aria-hidden="true"
+              >♠</span>
+            </div>
+            <img
+              id="next-card"
+              width="226"
+              height="314"
+              alt=""
+              hidden
+            >
+          </div>
+        </figure>
+      </div>
+
+      <div
+        class="guess-buttons"
+      >
+        <button
+          class="button guess higher"
+          id="higher"
+          type="button"
+          aria-keyshortcuts="ArrowUp"
+          disabled
+        >
+          <kbd
+            aria-hidden="true"
+          >↑</kbd>
+          <span>Higher</span>
+          <strong
+            id="higher-odds"
+          >—</strong>
+        </button>
+        <button
+          class="button guess lower"
+          id="lower"
+          type="button"
+          aria-keyshortcuts="ArrowDown"
+          disabled
+        >
+          <kbd
+            aria-hidden="true"
+          >↓</kbd>
+          <span>Lower</span>
+          <strong
+            id="lower-odds"
+          >—</strong>
+        </button>
+      </div>
+
+      <p
+        class="deck-info"
+      >
+        <span>Tie <strong
+          id="tie-odds"
+        >—</strong></span>
+        <span
+          aria-hidden="true"
+        >·</span>
+        <span
+          id="cards-remaining"
+        >Shuffling deck</span>
+      </p>
+    </section>
+
+    <div
+      class="feedback"
+    >
+      <div
+        class="notification outcome"
+        id="outcome"
+      >
+        <p
+          role="status"
+        ><span
+          id="status"
+        >Getting the deck ready…</span><span
+          class="visually-hidden"
+          id="status-card"
+        ></span></p>
+        <button
+          class="button action"
+          id="play-again"
+          type="button"
+          aria-keyshortcuts="Enter"
+          hidden
+        >Play again</button>
+        <button
+          class="button action"
+          id="retry"
+          type="button"
+          hidden
+        >Retry</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
