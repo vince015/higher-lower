@@ -1,0 +1,348 @@
+<!doctype html>
+<html
+  lang="en"
+>
+  <head>
+    <meta
+      charset="utf-8"
+    >
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    >
+    <meta
+      name="theme-color"
+      content="#123a31"
+    >
+    <meta
+      name="description"
+      content="A projector-ready game of Higher or Lower. How long can you keep the streak alive?"
+    >
+    <title>Higher or Lower</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"
+    >
+    <link
+      rel="stylesheet"
+      href="./style.css"
+    >
+    <script
+      src="./app.js"
+      defer
+    ></script>
+  </head>
+  <body>
+    <div
+      class="game-shell"
+    >
+      <header
+        class="site-header"
+      >
+        <div
+          class="header-inner container is-fluid"
+        >
+          <div
+            class="brand-lockup"
+          >
+            <div
+              class="brand-mark"
+              aria-hidden="true"
+            >H/L</div>
+            <div>
+              <p
+                class="brand-kicker"
+              >THE OFFSITE TABLE</p>
+              <h1
+                class="title game-title"
+              >Higher or Lower</h1>
+            </div>
+          </div>
+
+          <div
+            class="scoreboard"
+            aria-label="Game scores"
+          >
+            <div
+              class="score-chip"
+            >
+              <span
+                class="score-label"
+              >Streak</span>
+              <output
+                id="streak-count"
+                class="score-value"
+                aria-live="polite"
+              >0</output>
+            </div>
+            <div
+              class="score-chip score-chip-best"
+            >
+              <span
+                class="score-label"
+              >Best streak</span>
+              <output
+                id="best-count"
+                class="score-value"
+                aria-live="polite"
+              >0</output>
+              <button
+                id="reset-best"
+                class="reset-best"
+                type="button"
+                aria-label="Reset best streak"
+              >Reset best</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main
+        class="game-main container is-fluid"
+      >
+        <section
+          class="round-intro"
+          aria-labelledby="round-title"
+        >
+          <div>
+            <p
+              class="eyebrow"
+            >ONE DECK · NO SECOND CHANCES</p>
+            <h2
+              id="round-title"
+              class="round-title"
+            >Call the next card</h2>
+          </div>
+          <p
+            id="cards-left"
+            class="cards-left"
+          >Connecting to the deck…</p>
+        </section>
+
+        <section
+          class="table-area"
+          aria-label="Current card and next card"
+        >
+          <div
+            class="card-column current-column"
+          >
+            <p
+              class="card-caption"
+            >ON THE TABLE</p>
+            <div
+              class="card-frame current-card-frame"
+            >
+              <div
+                id="current-placeholder"
+                class="card-placeholder"
+                aria-hidden="true"
+              >
+                <span
+                  class="placeholder-symbol"
+                >?</span>
+                <span
+                  class="placeholder-caption"
+                >YOUR CARD</span>
+              </div>
+              <img
+                id="current-card-image"
+                class="playing-card"
+                alt=""
+                width="226"
+                height="316"
+                hidden
+              >
+            </div>
+          </div>
+
+          <div
+            class="table-divider"
+            aria-hidden="true"
+          >
+            <span
+              class="divider-line"
+            ></span>
+            <span
+              class="divider-mark"
+            >VS</span>
+            <span
+              class="divider-line"
+            ></span>
+          </div>
+
+          <div
+            class="card-column next-column"
+          >
+            <p
+              class="card-caption"
+            >NEXT UP</p>
+            <div
+              class="card-frame"
+            >
+              <div
+                class="card-back"
+                role="img"
+                aria-label="Face-down next card"
+              >
+                <span
+                  class="card-back-inner"
+                  aria-hidden="true"
+                >
+                  <span
+                    class="card-back-monogram"
+                  >H/L</span>
+                  <span
+                    class="card-back-rule"
+                  ></span>
+                  <span
+                    class="card-back-suits"
+                  >♠ &nbsp; ♥ &nbsp; ♦ &nbsp; ♣</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="decision-area"
+          aria-label="Choose higher or lower"
+        >
+          <div
+            class="guess-buttons"
+          >
+            <button
+              id="guess-higher"
+              class="button guess-button guess-button-higher"
+              type="button"
+              disabled
+            >
+              <span
+                class="guess-arrow"
+                aria-hidden="true"
+              >↑</span>
+              <span
+                class="guess-copy"
+              >
+                <span
+                  class="guess-label"
+                >Higher</span>
+                <span
+                  id="higher-odds"
+                  class="guess-odds"
+                >—</span>
+              </span>
+            </button>
+            <button
+              id="guess-lower"
+              class="button guess-button guess-button-lower"
+              type="button"
+              disabled
+            >
+              <span
+                class="guess-arrow"
+                aria-hidden="true"
+              >↓</span>
+              <span
+                class="guess-copy"
+              >
+                <span
+                  class="guess-label"
+                >Lower</span>
+                <span
+                  id="lower-odds"
+                  class="guess-odds"
+                >—</span>
+              </span>
+            </button>
+          </div>
+          <p
+            class="tie-odds"
+          >Tie chance <strong
+              id="tie-odds"
+            >—</strong></p>
+        </section>
+
+        <section
+          class="round-feedback"
+          aria-label="Round status"
+        >
+          <p
+            id="status-message"
+            class="status-message"
+            data-kind="neutral"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >Shuffling a fresh deck…</p>
+
+          <div
+            id="error-panel"
+            class="notification error-panel"
+            role="alert"
+            hidden
+          >
+            <p
+              id="error-message"
+              class="error-message"
+            ></p>
+            <button
+              id="retry-button"
+              class="button retry-button"
+              type="button"
+            >Retry</button>
+          </div>
+
+          <div
+            id="game-over-panel"
+            class="notification game-over-panel"
+            hidden
+          >
+            <p
+              class="game-over-copy"
+            >Round over <span
+                aria-hidden="true"
+              >·</span> Final streak <strong
+                id="final-streak"
+              >0</strong></p>
+            <button
+              id="play-again-button"
+              class="button play-again-button"
+              type="button"
+            >Play again <span
+                aria-hidden="true"
+              >↗</span></button>
+          </div>
+        </section>
+      </main>
+
+      <footer
+        class="game-footer container is-fluid"
+      >
+        <p
+          id="storage-note"
+          class="storage-note"
+          hidden
+        ></p>
+        <p
+          class="keyboard-hint"
+        >
+          <span
+            class="keycap"
+          >↑</span> Higher
+          <span
+            class="hint-separator"
+          >/</span>
+          <span
+            class="keycap"
+          >↓</span> Lower
+          <span
+            class="hint-separator"
+          >·</span>
+          <span
+            class="keycap"
+          >Enter</span> Play again
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
